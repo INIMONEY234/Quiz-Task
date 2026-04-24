@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz App</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.quiz-container {
+  background: white;
+  padding: 20px;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.option {
+  display: block;
+  margin: 10px 0;
+  padding: 10px;
+  background: #eee;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #ddd;
+}
+
+.hidden {
+  display: none;
+}
+
+    </style>
+</head>
+<body>
+
+ <div class="quiz-container">
+    <h2 id="progress">Question</h2>
+
+    <div id="quiz-box">
+      <h3 id="question"></h3>
+
+      <div id="options"></div>
+
+      <button id="nextBtn">Next</button>
+    </div>
+
+    <div id="result-box" class="hidden">
+      <h2>Quiz Completed 🎉</h2>
+      <p id="score"></p>
+      <button onclick="location.reload()">Restart</button>
+    </div>
+  </div>
+
+    <script>
+
+const questions = [
+  {
+    question: "What does HTML stand for?",
+    options: ["Hyper Trainer Marking Language", "Hyper Text Markup Language", "High Text Machine Language", "None"],
+    answer: 1
+  },
+  {
+    question: "Which language is used for styling web pages?",
+    options: ["HTML", "JQuery", "CSS", "XML"],
+    answer: 2
+  },
+  {
+    question: "Which is a JavaScript framework?",
+    options: ["Django", "Laravel", "React", "Flask"],
+    answer: 2
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let selectedAnswer = null;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const progressEl = document.getElementById("progress");
+const nextBtn = document.getElementById("nextBtn");
+const quizBox = document.getElementById("quiz-box");
+const resultBox = document.getElementById("result-box");
+const scoreEl = document.getElementById("score");
+
+function loadQuestion() {
+  selectedAnswer = null;
+
+  const current = questions[currentIndex];
+
+  questionEl.textContent = current.question;
+  progressEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+
+  optionsEl.innerHTML = "";
+
+  current.options.forEach((option, index) => {
+    const btn = document.createElement("div");
+    btn.classList.add("option");
+    btn.textContent = option;
+
+    btn.onclick = () => {
+      selectedAnswer = index;
+      document.querySelectorAll(".option").forEach(o => o.style.background = "#eee");
+      btn.style.background = "#cce5ff";
+    };
+
+    optionsEl.appendChild(btn);
+  });
+}
+
+nextBtn.onclick = () => {
+  if (selectedAnswer === null) return alert("Select an answer!");
+
+  if (selectedAnswer === questions[currentIndex].answer) {
+    score++;
+  }
+
+  currentIndex++;
+
+  if (currentIndex < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function showResult() {
+  quizBox.classList.add("hidden");
+  resultBox.classList.remove("hidden");
+  scoreEl.textContent = `Your score: ${score} / ${questions.length}`;
+}
+
+// Initialize quiz
+loadQuestion();
+
+    </script>
+</body>
+</html>
